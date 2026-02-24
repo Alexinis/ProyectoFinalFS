@@ -1,50 +1,56 @@
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
-
+const express = require("express");
 const router = express.Router();
+const User = require("../models/User");
+const jwt = require("jsonwebtoken");
 
-// 📝 REGISTER (solo para pruebas)
-router.post('/register', async (req, res) => {
+// REGISTER
+router.post("/register", async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, role } = req.body;
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const exists = await User.findOne({ username });
+    if (exists) return res.status(400).json({ message: "El usuario ya existe" });
 
-    const user = new User({
+    // NO hashear aquí (User.js ya hashea en pre-save)
+    await User.create({
       username,
-      password: hashedPassword
+      password,
+      role: role && ["user", "admin"].includes(role) ? role : "user",
     });
 
-    await user.save();
-    res.status(201).json({ message: 'Usuario creado' });
+    res.status(201).json({ message: "Usuario creado correctamente" });
   } catch (error) {
-    res.status(400).json({ message: 'Usuario ya existe' });
+    console.error("REGISTER ERROR:", error);
+    res.status(500).json({ message: error.message });
   }
 });
 
-// 🔐 LOGIN
-router.post('/login', async (req, res) => {
-  const { username, password } = req.body;
+// LOGIN
+router.post("/login", async (req, res) => {
+  try {
+    const { username, password } = req.body;
 
-  const user = await User.findOne({ username });
-  if (!user) {
-    return res.status(400).json({ message: 'Credenciales incorrectas' });
+    const user = await User.findOne({ username });
+    if (!user) return res.status(400).json({ message: "Credenciales inválidas" });
+
+    const ok = await user.comparePassword(password);
+    if (!ok) return res.status(400).json({ message: "Credenciales inválidas" });
+
+    const token = jwt.sign(
+      { id: user._id, role: user.role },
+      process.env.JWT_SECRET || "secretkey",
+      { expiresIn: "1d" }
+    );
+
+    res.json({
+      message: "Login exitoso",
+      token,
+      user: { id: user._id, username: user.username, role: user.role },
+    });
+  } catch (error) {
+    console.error("LOGIN ERROR:", error);
+    res.status(500).json({ message: error.message });
   }
-
-  const isMatch = await bcrypt.compare(password, user.password);
-  if (!isMatch) {
-    return res.status(400).json({ message: 'Credenciales incorrectas' });
-  }
-
-  const token = jwt.sign(
-    { id: user._id },
-    process.env.JWT_SECRET,
-    { expiresIn: '1h' }
-  );
-
-  res.json({ token });
 });
 
 module.exports = router;
