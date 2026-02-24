@@ -2,25 +2,47 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Iniciar sesión | GuitarShop</title>
+  <title>Iniciar Sesión - Guitar Shop</title>
   <link rel="stylesheet" href="login.css">
 </head>
 <body>
 
   <div class="login-container">
-    <div class="login-card">
-      <h1>🎸 GuitarShop</h1>
-      <p>Inicia sesión para administrar la tienda</p>
+    <form class="login-card" id="loginForm">
+      
+      <h1>🎸 Guitar Shop</h1>
+      <p>Inicia sesión</p>
 
-      <input type="text" id="username" placeholder="Usuario">
-      <input type="password" id="password" placeholder="Contraseña">
+      <input 
+        type="text" 
+        id="username" 
+        placeholder="Usuario" 
+        required
+      >
 
-      <button onclick="login()">Iniciar sesión</button>
+      <input 
+        type="password" 
+        id="password" 
+        placeholder="Contraseña" 
+        required
+      >
 
-      <small id="error"></small>
-    </div>
+      <button type="submit">Entrar</button>
+
+      <p id="mensaje"></p>
+
+      <!-- 👇 OPCIÓN PARA IR A REGISTRO -->
+      <p style="text-align:center; font-size:14px; margin-top:15px;">
+        ¿No tienes cuenta?
+        <a href="register.html" style="color:#f39c12; text-decoration:none;">
+          Regístrate aquí
+        </a>
+      </p>
+
+    </form>
   </div>
 
   <script src="login.js"></script>
+
 </body>
 </html>

@@ -3,20 +3,11 @@
 const express = require("express");
 const router = express.Router();
 
-// ✅ IMPORT DEL MODELO (debe existir en: backend/src/models/Guitar.js)
 const Guitar = require("../models/Guitar");
 
-// ✅ Middlewares
+// Middlewares
 const auth = require("../middleware/auth");
 const role = require("../middleware/role");
-
-// 🔎 Debug (te ayuda a detectar si importaste mal el modelo)
-if (!Guitar || typeof Guitar.find !== "function" || typeof Guitar.create !== "function") {
-  console.error("❌ ERROR: El modelo Guitar NO se importó correctamente.");
-  console.error("➡️  Asegúrate que exista: backend/src/models/Guitar.js");
-  console.error("➡️  Y que termine con: module.exports = mongoose.model('Guitar', guitarSchema)");
-  console.error("➡️  Import actual de Guitar:", Guitar);
-}
 
 // ===============================
 // 🔹 GET ALL (LIBRE)
@@ -59,6 +50,39 @@ router.get("/:id", async (req, res) => {
     });
   } catch (error) {
     console.error("GET BY ID ERROR:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
+
+// ===============================
+// 🛒 REQUEST / BUY (USER o ADMIN)
+// Baja stock en 1 si stock > 0 (ATÓMICO)
+// ===============================
+router.post("/:id/request", auth, async (req, res) => {
+  try {
+    const updated = await Guitar.findOneAndUpdate(
+      { _id: req.params.id, stock: { $gt: 0 } }, // ✅ solo si stock > 0
+      { $inc: { stock: -1 } },                  // ✅ baja 1
+      { new: true }
+    );
+
+    if (!updated) {
+      return res.status(400).json({
+        success: false,
+        message: "Sin stock disponible",
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "Solicitud realizada ✅",
+      data: updated,
+    });
+  } catch (error) {
+    console.error("REQUEST ERROR:", error);
     return res.status(500).json({
       success: false,
       message: error.message,

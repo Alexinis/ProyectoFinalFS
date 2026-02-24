@@ -1,23 +1,39 @@
-async function login() {
-  const username = document.getElementById('username').value;
-  const password = document.getElementById('password').value;
+const API_BASE = "http://localhost:3000";
 
-  const res = await fetch('http://localhost:3000/api/auth/login', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ username, password })
-  });
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-  const data = await res.json();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
 
-  console.log(data); // 👈 CLAVE
+  const mensaje = document.getElementById("mensaje");
+  mensaje.innerText = "";
+  mensaje.className = "";
 
-  if (res.ok) {
-    localStorage.setItem('token', data.token);
-    window.location.href = 'index.html'; // 👈 AQUÍ SE MUEVE
-  } else {
-    alert(data.msg || 'Error al iniciar sesión');
+  try {
+    const response = await fetch(`${API_BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("role", data.role); // ✅ IMPORTANTE
+
+      mensaje.innerText = "Login exitoso 🚀";
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 800);
+    } else {
+      mensaje.innerText = data.message || "Error al iniciar sesión";
+      mensaje.classList.add("error");
+    }
+  } catch (error) {
+    mensaje.innerText = "Error al conectar con el servidor";
+    mensaje.classList.add("error");
   }
-}
+});

@@ -22,30 +22,41 @@ header h1 {
   margin: 0;
 }
 
+/* ✅ Tipo de cambio */
+.exchange {
+  margin: 6px 0 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
 /* ===== FORMULARIO ===== */
 .form {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
   margin-bottom: 25px;
 }
 
-.form input {
+/* ===== INPUTS Y SELECT ===== */
+.form input,
+.form select {
   padding: 10px;
   border-radius: 8px;
   border: none;
   outline: none;
   font-size: 14px;
+  background: #f8fafc;
+  color: #020617;
 }
 
 /* ===== BOTONES DEL FORM ===== */
-.form-actions {
-  grid-column: span 4;
+.buttons {
+  grid-column: span 5;
   display: flex;
   gap: 12px;
 }
 
-.form-actions button {
+.buttons button {
   flex: 1;
 }
 
@@ -57,7 +68,9 @@ button {
   cursor: pointer;
   font-weight: 600;
   font-size: 14px;
-  background: #f8fafc;
+  background: #22c55e;
+  color: #020617;
+  transition: 0.2s;
 }
 
 button:hover {
@@ -65,7 +78,7 @@ button:hover {
 }
 
 /* ===== LISTA DE GUITARRAS ===== */
-#guitars {
+.container {
   display: grid;
   gap: 20px;
 }
@@ -77,6 +90,7 @@ button:hover {
   border-radius: 18px;
   display: grid;
   gap: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 /* ===== TEXTO DE GUITARRA ===== */
@@ -99,8 +113,15 @@ button:hover {
   flex: 1;
 }
 
+/* ===== BOTÓN ELIMINAR ===== */
 .actions .delete {
   background: #ef4444;
+  color: white;
+}
+
+/* ===== BOTÓN SOLICITAR / OTROS ===== */
+.actions button:not(.delete) {
+  background: #3b82f6;
   color: white;
 }
 
@@ -109,9 +130,14 @@ button:hover {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  padding: 8px 14px;
-  font-size: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
   border-radius: 999px;
   background: #ef4444;
   color: white;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
 }

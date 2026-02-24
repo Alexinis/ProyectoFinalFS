@@ -2,22 +2,32 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>CRUD Guitarras</title>
+  <title>Guitar Shop</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- 🔝 HEADER -->
   <header class="top-bar">
-    <h1>Guitar Shop</h1>
+    <div>
+      <h1>Guitar Shop</h1>
+      <p id="exchangeInfo" class="exchange"></p>
+    </div>
   </header>
 
-  <!-- 📝 FORMULARIO -->
-  <section class="form">
+  <!-- ✅ FORM ADMIN (se oculta si no es admin desde app.js) -->
+  <section class="form" id="adminForm">
     <input type="text" id="name" placeholder="Nombre" />
     <input type="text" id="brand" placeholder="Marca" />
-    <input type="number" id="price" placeholder="Precio" />
+    <input type="number" id="price" placeholder="Precio (MXN)" />
     <input type="number" id="stock" placeholder="Stock" />
+
+    <select id="category" required>
+      <option value="" disabled selected>Selecciona categoría</option>
+      <option value="electrica">Eléctrica</option>
+      <option value="acustica">Acústica</option>
+      <option value="clasica">Clásica</option>
+      <option value="bajo">Bajo</option>
+    </select>
 
     <div class="buttons">
       <button onclick="addGuitar()">Agregar</button>
@@ -25,14 +35,10 @@
     </div>
   </section>
 
-  <!-- 📦 LISTA -->
   <section id="guitars" class="container"></section>
 
-    <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+  <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
 
   <script src="app.js"></script>
-
-
-
 </body>
 </html>
